@@ -1,12 +1,10 @@
 package unidad03.ejemplos.excepciones;
 
-import java.time.LocalDate;
 import java.util.Scanner;
 
 public class Main {
 
 	public static void main(String[] args) {
-
 
 		Persona p1 = new Persona("Vladi", 30, 1.79);
 		
