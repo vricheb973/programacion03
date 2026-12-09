@@ -124,4 +124,9 @@ public class Titular {
 		return valido;
 	}
 	
+	@Override
+	public String toString() {
+		return String.format("Titular[dni=%s, nombre=%s, puntos=%d, bloqueado=%b]", this.dni, this.nombreCompleto, this.puntosFidelidad, this.bloqueado);
+	}
+	
 }

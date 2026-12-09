@@ -135,5 +135,11 @@ public class TarjetaCredito {
 		
 		return total;
 	}
+	
+	@Override
+	public String toString() {
+		return String.format("TarjetaCredito[número=%s, cvv=%s, red=%s, limite=%.2f, saldo=%.2f, titular=%s]", 
+				this.numeroTarjeta, this.cvv, this.red.toString(), this.limiteCredito, this.saldoDispuesto, this.getTitular().getNombreCompleto());
+	}
 
 }
