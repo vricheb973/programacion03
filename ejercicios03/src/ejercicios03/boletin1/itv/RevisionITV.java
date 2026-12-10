@@ -3,6 +3,10 @@ package ejercicios03.boletin1.itv;
 import java.time.LocalDate;
 
 public class RevisionITV {
+
+	public static final Double TARIFA_BASE = 45.00;
+	public static final Double RECARGO_EMISIONES = 12.00;
+	public static final Double DESCUENTO_ELECTRICO = 0.25;
 	
 	private String codigoInforme;
 	private Vehiculo vehiculo;
@@ -73,6 +77,13 @@ public class RevisionITV {
 		this.favorable = favorable;
 	}
 	
+	//Métodos
+	public Double calcularCosteInspeccion() {
+		return null;
+	}
 	
+	public LocalDate calcularProximaITV() {
+		return null;
+	}
 
 }
