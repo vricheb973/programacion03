@@ -36,8 +36,8 @@ public class RevisionITV {
 			throw new IllegalArgumentException("El código debe tener exactamente 9 caracteres. ");
 		}
 		if(!codigoInforme.trim().toUpperCase().startsWith("ITV-") || 
-				!codigoInforme.trim().toUpperCase().endsWith("-OK") ||
-				!codigoInforme.trim().toUpperCase().endsWith("-KO")) {
+				(!codigoInforme.trim().toUpperCase().endsWith("-OK") &&
+				!codigoInforme.trim().toUpperCase().endsWith("-KO"))) {
 			throw new IllegalArgumentException("El código debe empezar por ITV- y terminar por –OK o -KO. ");
 		}
 		
@@ -79,11 +79,34 @@ public class RevisionITV {
 	
 	//Métodos
 	public Double calcularCosteInspeccion() {
-		return null;
+		Double costeInspeccion = TARIFA_BASE;
+		
+		if(this.getVehiculo().getCombustible().equals(Combustible.DIESEL)) {
+			costeInspeccion += RECARGO_EMISIONES;
+		}		
+		if(this.getVehiculo().getCombustible().equals(Combustible.ELECTRICO)) {
+			costeInspeccion = costeInspeccion * (1 - DESCUENTO_ELECTRICO);
+		}
+		
+		return costeInspeccion;
 	}
 	
 	public LocalDate calcularProximaITV() {
-		return null;
+		LocalDate proximaItv = null;
+		
+		if(!this.favorable) {
+			proximaItv = this.fechaInspeccion.plusMonths(2);
+		}
+		else {
+			if(this.getVehiculo().getFechaMatriculacion().plusYears(10).isBefore(this.fechaInspeccion)) {
+				proximaItv = this.fechaInspeccion.plusYears(1);
+			}
+			else if(this.getVehiculo().getFechaMatriculacion().plusYears(10).isAfter(this.fechaInspeccion)) {
+				proximaItv = this.fechaInspeccion.plusYears(2);
+			}
+		}
+		
+		return proximaItv;
 	}
 
 }
